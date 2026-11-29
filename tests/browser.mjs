@@ -241,6 +241,36 @@ try {
     views.push(await openRoom(a.token,{width:360,height:740},
       game+"-mobile-360",fresh.id,expectedCards));
   }
+  // End-of-hand smoke: screenshots and bounding geometry of the live
+  // award scoreboard, not only the closed-session score dialog.
+  let ending=await request("room",a.token,{room:room.id});
+  const ownerId=(await request("home",a.token)).me.id;
+  for(let turn=0;ending.live && turn<24;turn++){
+    const frame=ending.live.frames[0];
+    const actor=ending.live.players[frame.actor]?.id;
+    assert.ok(actor,"Active player missing at hand turn "+turn);
+    await request("move",actor===ownerId?a.token:b.token,{
+      room:room.id,rev:ending.rev,action:{type:"pass"}
+    });
+    ending=await request("room",a.token,{room:room.id});
+  }
+  assert.ok(!ending.live,"Browser test hand must be fully settled");
+  for(const [idx,label] of [[0,"finished-mobile-360"],[2,"finished-desktop-1366"]]){
+    const page=views[idx].page;
+    const score=page.locator(".royale-showdown-results.royale-run-score");
+    await score.waitFor({state:"visible",timeout:9000});
+    const measure=await page.evaluate(()=>{
+      const r=(s)=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return {left:b.left,top:b.top,right:b.right,bottom:b.bottom,width:b.width,height:b.height};};
+      return {score:r(".royale-showdown-results.royale-run-score"),dock:r(".console"),viewport:{w:innerWidth,h:innerHeight}};
+    });
+    assert.ok(measure.score?.left>=-2 && measure.score.right<=measure.viewport.w+2,
+      label+" result panel must fit viewport: "+JSON.stringify(measure));
+    assert.ok(measure.score?.top>=-2 && measure.score.bottom<=measure.viewport.h+2,
+      label+" result panel must remain onscreen: "+JSON.stringify(measure));
+    assert.ok(measure.score.bottom<measure.dock.top+3,
+      label+" result must not hide betting buttons: "+JSON.stringify(measure));
+    await page.screenshot({path:join("artifacts","royale-"+label+".png"),animations:"disabled"});
+  }
   assert.deepEqual(errors,[],"No browser uncaught errors");
   console.log("REAL BROWSER VISUAL AUDIT PASS",views.map((v,i)=>({
     viewport:["360x740","390x844","1366x768"][i],cards:v.cards,face:v.cardInfo,
