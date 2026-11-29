@@ -122,7 +122,23 @@ try {
     ["mobile-360",a.token,{width:360,height:740}],
     ["mobile-390",b.token,{width:390,height:844}],
     ["desktop-1366",a.token,{width:1366,height:768}],
+    ["tablet-768",b.token,{width:768,height:1024}],
+    ["landscape-844",a.token,{width:844,height:390}],
+    ["desktop-1920",a.token,{width:1920,height:1080}],
   ]) views.push(await openRoom(token,viewport,label,room.id));
+  // Gameplay geometry on all active breakpoints. The board and action dock
+  // must stay within the usable viewport, including landscape phones.
+  for(const v of views){
+    const bounds=await v.page.evaluate(()=>{
+      const r=(sel)=>{const el=document.querySelector(sel);if(!el)return null;const b=el.getBoundingClientRect();return {x:b.x,y:b.y,right:b.right,bottom:b.bottom,width:b.width,height:b.height};};
+      return {table:r(".portrait-table"),board:r(".portrait-board"),hand:r(".player-hand"),dock:r(".studio .console"),
+        viewport:{w:window.innerWidth,h:window.innerHeight}};
+    });
+    assert.ok(bounds.dock && bounds.dock.x>=-8 && bounds.dock.right<=bounds.viewport.w+8 &&
+      bounds.dock.bottom<=bounds.viewport.h+8,"Action dock must fit screen: "+JSON.stringify(bounds));
+    assert.ok(bounds.hand && bounds.hand.right>0 && bounds.hand.x<bounds.viewport.w,
+      "Player hand must remain reachable: "+JSON.stringify(bounds));
+  }
   // Real session scoreboard must fit in both the narrow bottom sheet and
   // centered desktop dialog, independent of the live end-of-hand result.
   for (const v of views) {
