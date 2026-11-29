@@ -72,7 +72,8 @@
   .studio .studio-title h1 { font-size:11px!important; }
   .studio .studio-title p,.studio .studio-title .unit-switch { display:none!important; }
   .studio .studio-top .studio-title>button.icon { min-width:35px!important; }
-  .studio .studio-title .table-balances,.studio .studio-title [class*="balance"] { max-width:52px!important; }
+  /* Constrain only the scoreboard trigger, never its full-screen dialog. */
+  .studio .studio-title .balances-toggle { max-width:52px!important; }
   /* Sit the host actions under the title bar, not across the table or crest. */
   .studio .table-stage>.host-controls {
     inset:calc(59px + env(safe-area-inset-top)) 8px auto auto!important;
