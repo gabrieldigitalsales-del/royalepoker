@@ -1,5 +1,6 @@
 import React, { memo, useMemo, useRef, useState } from "react";
 import { TrendingUp, GripHorizontal } from "lucide-react";
+import { createPortal } from "react-dom";
 import { Modal } from "./ui";
 import { num } from "./api";
 import "./table-balances.css";
@@ -112,7 +113,7 @@ export function TableBalances({ rows, me, history = [], onReplay }: {
      <span className="balances-badge">PLACAR</span>
      <span className="balances-count" aria-hidden="true">{rows.length}</span>
    </button>
-   {open && <Modal title="Placar · Online e Offline" close={close} className="balances-sheet">
+   {open && createPortal(<Modal title="Placar · Online e Offline" close={close} className="balances-sheet">
      <div className="balances-handle" role="presentation"
        onPointerDown={event=>{
          if(event.pointerType==="mouse" && event.button!==0)return;
@@ -141,6 +142,6 @@ export function TableBalances({ rows, me, history = [], onReplay }: {
        ):null)}
        {!rows.length && <p>A lista aparece quando jogadores entram na mesa.</p>}
      </div>
-   </Modal>}
+   </Modal>, document.body)}
  </>;
 }
