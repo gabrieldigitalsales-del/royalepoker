@@ -126,6 +126,42 @@ try {
     ["landscape-844",a.token,{width:844,height:390}],
     ["desktop-1920",a.token,{width:1920,height:1080}],
   ]) views.push(await openRoom(token,viewport,label,room.id));
+  // Full-table stress: all nine physical positions must be occupied and
+  // visible on a real phone/desktop, without compromising card rendering.
+  const full=await request("create",a.token,{
+    name:"Nine Player Visual Audit",game:"texas",blind:10,
+    buy:100,capacity:9,seconds:30
+  });
+  for(let i=1;i<9;i++){
+    const player=await request("register","",{
+      name:"Audit Seat "+i,email:"audit-seat-"+i+"@example.test",
+      password:"password12345"
+    });
+    await request("sit",player.token,{room:full.id,position:i,amount:150});
+  }
+  const fullState=await request("room",a.token,{room:full.id});
+  assert.equal(fullState.seats.length,9,"Nine-player table fully occupied");
+  await request("deal",a.token,{room:full.id});
+  for(const [label,viewport] of [
+    ["nine-mobile-390",{width:390,height:844}],
+    ["nine-desktop-1366",{width:1366,height:768}]
+  ]){
+    const view=await openRoom(a.token,viewport,label,full.id);
+    const locations=await view.page.locator(".portrait-seat[data-player-id]").evaluateAll(elements=>
+      elements.map(el=>{
+        const r=el.getBoundingClientRect();
+        return {id:el.getAttribute("data-player-id"),x:r.left,y:r.top,right:r.right,
+          bottom:r.bottom,width:r.width,height:r.height};
+      })
+    );
+    assert.equal(locations.length,9,label+" must show all nine seats");
+    for(const rect of locations){
+      assert.ok(rect.width>20&&rect.height>20,label+" seat collapsed: "+JSON.stringify(rect));
+      assert.ok(rect.right>0&&rect.x<viewport.width,
+        label+" seat entirely offscreen: "+JSON.stringify(rect));
+    }
+    views.push(view);
+  }
   // Gameplay geometry on all active breakpoints. The board and action dock
   // must stay within the usable viewport, including landscape phones.
   for(const v of views){
