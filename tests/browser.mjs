@@ -189,10 +189,19 @@ try {
         left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom,
         width:rect.width,height:rect.height,
         overflow:getComputedStyle(modal).overflowY,
+        computedWidth:getComputedStyle(el).width,
+        computedMinWidth:getComputedStyle(el).minWidth,
+        computedMaxWidth:getComputedStyle(el).maxWidth,
+        computedTransform:getComputedStyle(el).transform,
+        computedPosition:getComputedStyle(el).position,
+        offsetWidth:el.offsetWidth,
+        modalWidth:modal.getBoundingClientRect().width,
         summaryCount:el.querySelectorAll(".balances-list summary").length,
       };
     });
     assert.ok(shape.left>=-2 && shape.right<=viewport.width+2,label+" scoreboard width fits: "+JSON.stringify(shape));
+    assert.ok(shape.width >= Math.min(viewport.width*0.82,480),
+      label+" scoreboard must NOT collapse into a narrow vertical strip: "+JSON.stringify(shape));
     assert.ok(shape.top>=-2 && shape.bottom<=viewport.height+2,label+" scoreboard height fits: "+JSON.stringify(shape));
     assert.ok(shape.summaryCount>=2,label+" online player scores rendered: "+JSON.stringify(shape));
     if(viewport.width<=800){
