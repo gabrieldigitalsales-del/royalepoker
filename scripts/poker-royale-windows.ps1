@@ -36,8 +36,9 @@ try {
     if($LASTEXITCODE -ne 0){throw "npm ci falhou"}
     $Recompilar=$true
   }
-  if($Recompilar -or -not (Test-Path (Join-Path $root "dist/index.html"))){
-    Write-Host "Compilando..." -ForegroundColor Cyan
+  # Always rebuild so replacing the ZIP can never silently serve stale dist assets.
+  if($true){
+    Write-Host "Compilando a versao atual (sem reutilizar dist antigo)..." -ForegroundColor Cyan
     & npm.cmd run build
     if($LASTEXITCODE -ne 0){throw "npm run build falhou"}
   }
