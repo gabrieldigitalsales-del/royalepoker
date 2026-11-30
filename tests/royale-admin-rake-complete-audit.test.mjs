@@ -57,3 +57,11 @@ test("admin dashboard remains protected; community cards use the approved artwor
  assert.match(css,/royale-card-vector-rank/);
  assert.match(main,/import "\.\/royale-approved-community-deck.css"/);
 });
+
+test("one clear vector suit per card with no duplicated corner suit",()=>{
+ const art=readFileSync(new URL("../src/FlatCardArtwork.tsx",import.meta.url),"utf8");
+ assert.match(art,/data-flat-card="reference-v2"/);
+ assert.equal((art.match(/<SuitShape suit=\{resolved\}\s*\/>/g)||[]).length,1);
+ assert.doesNotMatch(art,/className="flat-card-corner-suit"/);
+ assert.match(art,/transform="translate\(24 39\) scale\(1\.87\)"/);
+});
