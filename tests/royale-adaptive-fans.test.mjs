@@ -59,7 +59,8 @@ test("Portrait, Double Board and 3-run cards keep readable ranks and single suit
   const css=read("../src/royale-adaptive-fans.css");
   const main=read("../src/main.tsx");
   const boards=read("../src/royale-double-board-final.css");
-  assert.equal((deck.slice(deck.indexOf("{c ? ("),deck.indexOf(") : (",deck.indexOf("{c ? ("))).match(/card-emblem/g)||[]).length,1);
+  assert.equal((deck.slice(deck.indexOf("{c ? ("),deck.indexOf(") : (",deck.indexOf("{c ? ("))).match(/card-emblem/g)||[]).length,0);
+  assert.match(deck,/<FlatCardArtwork rank=\{value\} suit=\{c\[1\]\}/);
   assert.match(css,/\.studio \.console \.player-hand/);
   assert.match(css,/flex-wrap:nowrap!important/);
   assert.match(css,/@media\(max-width:390px\)/);
@@ -80,7 +81,8 @@ test("Avatar-adjacent fan cards keep normal-size rank and one visible suit, not 
  assert.doesNotMatch(block,/font-size:clamp\([^)]*em/);
  const ui=read("../src/ui.tsx");
  const face=ui.slice(ui.indexOf("{c ? ("),ui.indexOf(") : (",ui.indexOf("{c ? (")));
- assert.equal((face.match(/className="card-emblem"/g)||[]).length,1);
+ assert.equal((face.match(/className="card-emblem"/g)||[]).length,0);
+ assert.equal((face.match(/<FlatCardArtwork/g)||[]).length,1);
 });
 
 test("All playing and showdown cards use one approved flat vector component", () => {

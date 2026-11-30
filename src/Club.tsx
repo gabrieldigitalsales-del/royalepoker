@@ -608,6 +608,7 @@ export function Profile() {
   );
 }
 export function Admin() {
+  const nav = useNavigate();
   const home = useApp((s) => s.home),
     [d, D] = useState<any>(),
     [tab, setTab] = useState("wallet"),
@@ -683,6 +684,12 @@ export function Admin() {
               {label}
             </button>
           ))}
+          <button type="button" onClick={() => nav("/admin/carteira")}>
+            Solicitações Royal Wallet
+          </button>
+          <button type="button" onClick={() => nav("/admin/rake")}>
+            Auditoria do rake
+          </button>
         </div>
         {d && tab === "wallet" && (
           <>

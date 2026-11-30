@@ -2,6 +2,7 @@ name: Full Poker Royale Audit
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 jobs:
   complete-regression:
