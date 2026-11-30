@@ -210,3 +210,53 @@ html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-c
     height:clamp(32px,8.5vw,44px)!important;
   }
 }
+
+
+/* Run-3 overlap fix v5: the three community rows have a protected central lane.
+   Keep the owner's reveal fan to the far right, compact enough to remain
+   readable without covering board 3, the logo or the player nameplate. */
+html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-cards {
+  position:absolute!important;
+  left:auto!important;
+  right:1.25%!important;
+  top:78%!important;
+  bottom:auto!important;
+  width:max-content!important;
+  max-width:26%!important;
+  min-width:0!important;
+  padding:0!important;
+  margin:0!important;
+  transform:translateY(-50%)!important;
+  justify-content:flex-end!important;
+  gap:2px!important;
+  z-index:64!important;
+}
+html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-cards > .royale-triple-hero-card {
+  flex:0 0 auto!important;
+  margin:0!important;
+  padding:0!important;
+  transform:none!important;
+}
+html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-card > .royal-reveal-card[data-royale-face="unified-v3"] {
+  display:block!important;
+  position:relative!important;
+  width:clamp(25px,3.5vw,35px)!important;
+  min-width:0!important;
+  max-width:35px!important;
+  height:clamp(36px,5.2vw,51px)!important;
+  min-height:0!important;
+  max-height:51px!important;
+  border-radius:5px!important;
+}
+@media(max-width:700px){
+  html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-cards {
+    right:1%!important;
+    top:77%!important;
+    max-width:30%!important;
+    gap:1px!important;
+  }
+  html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-card > .royal-reveal-card[data-royale-face="unified-v3"] {
+    width:clamp(17px,3.6vw,25px)!important;
+    height:clamp(25px,5.2vw,36px)!important;
+  }
+}
