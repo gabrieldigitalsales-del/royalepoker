@@ -31,6 +31,7 @@ export function Card({ c, selected = false, onClick }: any) {
       data-suit={c?.[1]}
       data-rank={value || undefined}
       data-royale-card={c ? "face" : "back"}
+      data-royale-face={c ? "unified-v3" : undefined}
       aria-label={
         c
           ? ({ A: "Ás", K: "Rei", Q: "Dama", J: "Valete" }[c[0]] ?? value) +
