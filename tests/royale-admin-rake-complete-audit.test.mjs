@@ -60,10 +60,10 @@ test("admin dashboard remains protected; community cards use the approved artwor
 
 test("one clear vector suit per card with no duplicated corner suit",()=>{
  const art=readFileSync(new URL("../src/FlatCardArtwork.tsx",import.meta.url),"utf8");
- assert.match(art,/data-flat-card="reference-v2"/);
+ assert.match(art,/data-flat-card="reference-v3"/);
  assert.equal((art.match(/<SuitShape suit=\{resolved\}\s*\/>/g)||[]).length,1);
  assert.doesNotMatch(art,/className="flat-card-corner-suit"/);
- assert.match(art,/transform="translate\(24 39\) scale\(1\.87\)"/);
+ assert.match(art,/transform="translate\(15 36\) scale\(1\.7\)"/);
 });
 
 test("community boards and hero hand use identical card face and artwork, with geometry-only runout differences",()=>{
@@ -71,9 +71,33 @@ test("community boards and hero hand use identical card face and artwork, with g
  const art=readFileSync(new URL("../src/FlatCardArtwork.tsx",import.meta.url),"utf8");
  const style=readFileSync(new URL("../src/royale-approved-community-deck.css",import.meta.url),"utf8");
  assert.match(board,/<Card c=\{card\} \/>/);
- assert.match(art,/data-flat-card="reference-v2"/);
+ assert.match(art,/data-flat-card="reference-v3"/);
  assert.equal((art.match(/<SuitShape suit=\{resolved\}\s*\/>/g)||[]).length,1);
  assert.doesNotMatch(style,/\.royale-board-row[^}]*\.royale-card-vector-rank\s*\{/);
  assert.doesNotMatch(style,/\.royale-board-row[^}]*\.royale-card-vector-suit\s*\{/);
  assert.match(style,/same face, thin gold outline/i);
+});
+
+test("ALL card contexts share the same vector face and last-imported visual contract",()=>{
+ const read=(p)=>readFileSync(new URL("../src/"+p,import.meta.url),"utf8");
+ const art=read("FlatCardArtwork.tsx");
+ const ui=read("ui.tsx");
+ const reveal=read("RoyalShowdownCard.tsx");
+ const board=read("PortraitBoard.tsx");
+ const table=read("Table.tsx");
+ const deck=read("royale-unified-card-system.css");
+ const main=read("main.tsx");
+ assert.match(art,/data-unified-card-face="true"/);
+ assert.equal((art.match(/<SuitShape suit=\{resolved\}/g)||[]).length,1);
+ assert.match(ui,/data-royale-face=\{c \? "unified-v3"/);
+ assert.match(reveal,/data-royale-face="unified-v3"/);
+ assert.match(board,/className="royale-run-score-card" data-royale-face="unified-v3"/);
+ assert.match(table,/visible \? <Card c=\{c\} \/>/);
+ for(const selector of [".royale-board-row",".royale-history-mini-cards",".royale-replay-mini-card",".royale-run-score-card",".royal-reveal-card"]){
+   assert.ok(deck.includes(selector),selector+" not included in common face style");
+ }
+ assert.match(deck,/stroke:none!important/);
+ assert.match(deck,/\.winning-card[^}]*\.card\[data-royale-face="unified-v3"\]/);
+ assert.ok(main.lastIndexOf("royale-unified-card-system.css") > main.lastIndexOf("royale-approved-community-deck.css"));
+ assert.ok(main.lastIndexOf("royale-unified-card-system.css") > main.lastIndexOf("royale-flat-reference-cards.css"));
 });
