@@ -14,6 +14,7 @@ export function RoyalShowdownCard({ card, winning = false }: { card: string; win
   return (
     <span
       className={"royal-reveal-card" + (winning ? " royal-reveal-card--winning" : "")}
+      data-royale-face="unified-v3"
       data-rank={rank}
       data-suit={suit}
       aria-label={rank + " de " + (names[suit] || "naipe desconhecido")}
