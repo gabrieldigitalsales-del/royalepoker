@@ -175,6 +175,40 @@ try {
     assert.ok(bounds.hand && bounds.hand.right>0 && bounds.hand.x<bounds.viewport.w,
       "Player hand must remain reachable: "+JSON.stringify(bounds));
   }
+  // Visual regression for the original discrepancy: transplant the player's
+  // exact rendered card into the board, compare final computed paint values.
+  // The card renderer must be context-independent, not just share a filename.
+  for (const v of views.slice(0,4)) {
+    const comparison=await v.page.evaluate(()=>{
+      const hero=document.querySelector(".player-hand .card[data-royale-face='unified-v3']");
+      const board=document.querySelector(".portrait-table .portrait-board");
+      if(!hero||!board) return null;
+      const clone=hero.cloneNode(true);
+      const holder=document.createElement("span");
+      holder.className="community-reveal";
+      holder.style.cssText="display:inline-block;position:relative;width:60px;height:83px;";
+      board.appendChild(holder);
+      holder.appendChild(clone);
+      const paint=(el)=>({
+        bg:getComputedStyle(el).backgroundColor,
+        image:getComputedStyle(el).backgroundImage,
+        rank:getComputedStyle(el.querySelector("svg text")).fontSize,
+        ink:getComputedStyle(el.querySelector("svg text")).fill,
+        symbol:getComputedStyle(el.querySelector("svg .royale-card-vector-suit path,svg .royale-card-vector-suit circle")).fill,
+        stroke:getComputedStyle(el.querySelector("svg .royale-card-vector-suit path,svg .royale-card-vector-suit circle")).stroke,
+        version:el.querySelector("svg")?.getAttribute("data-flat-card"),
+        suitSymbols:el.querySelectorAll("svg .royale-card-vector-suit").length
+      });
+      const result={hero:paint(hero),board:paint(clone)};
+      holder.remove();
+      return result;
+    });
+    assert.ok(comparison,"Player hand and board both must exist");
+    assert.deepEqual(comparison.board,comparison.hero,
+      "Community card must have the exact same face as player hand: "+JSON.stringify(comparison));
+    assert.equal(comparison.board.version,"reference-v3");
+    assert.equal(comparison.board.suitSymbols,1);
+  }
   // Real session scoreboard must fit in both the narrow bottom sheet and
   // centered desktop dialog, independent of the live end-of-hand result.
   for (const v of views) {
