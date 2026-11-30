@@ -491,7 +491,9 @@ export default function Table() {
     const tick = () => {
       if (document.visibilityState === "visible") T(Date.now());
     };
-    const t = window.setInterval(tick, fastRevealClock ? 250 : 1000);
+    // 500 ms is enough for runout labels without forcing four entire table
+    // renders per second. Hidden tabs are already excluded by tick().
+    const t = window.setInterval(tick, fastRevealClock ? 500 : 1000);
     const resume = () => { if (document.visibilityState === "visible") T(Date.now()); };
     document.addEventListener("visibilitychange", resume);
     return () => {

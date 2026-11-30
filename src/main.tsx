@@ -135,7 +135,18 @@ function App() {
     };
     document.addEventListener("visibilitychange", resume);
     window.addEventListener("online", resume);
-    const poll = setInterval(sync, 15000);
+    // WebSocket pushes every live table update. Poll rapidly only when offline;
+    // keep a slower safety resync online in case an event was missed.
+    let lastSafetySync = Date.now();
+    const poll = setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      const last = useApp.getState().liveStatus;
+      const now = Date.now();
+      if (last !== "online" || now - lastSafetySync >= 60000) {
+        lastSafetySync = now;
+        sync();
+      }
+    }, 15000);
     return () => {
       alive = false;
       if (channel) cloudConnection.removeChannel(channel);
@@ -435,3 +446,4 @@ import "./royale-admin-rake-audit.css";
 
 /* The single card face authority must be LAST after historic board CSS. */
 import "./royale-unified-card-system.css";
+import "./royale-performance.css";

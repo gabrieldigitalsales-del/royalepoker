@@ -1,0 +1,25 @@
+/* Poker Royale - adaptive performance profile (visual identity preserved).
+   Maintain one-shot deal, chip, winner and bomb animations.
+   Reduce only expensive perpetual effects on lower-power/mobile displays. */
+@media (max-width: 820px), (hover: none) and (pointer: coarse) {
+  html body .royale-ceremony-breath,
+  html body .portrait-seat::before {
+    animation-iteration-count: 1!important;
+  }
+  html body .studio .table-rail {
+    animation: none!important;
+  }
+  html body .studio .portrait-table .royale-opponent-showdown-cards,
+  html body .studio .portrait-table .royale-triple-hero-cards {
+    filter:none!important;
+  }
+  html body .studio .portrait-table .royale-table-watermark {
+    filter:none!important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .studio .table-rail,
+  html body .royale-ceremony-breath {
+    animation:none!important;
+  }
+}

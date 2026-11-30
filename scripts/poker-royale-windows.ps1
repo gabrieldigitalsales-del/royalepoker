@@ -36,8 +36,21 @@ try {
     if($LASTEXITCODE -ne 0){throw "npm ci falhou"}
     $Recompilar=$true
   }
-  # Always rebuild so replacing the ZIP can never silently serve stale dist assets.
-  if($true){
+  # Rebuild only when source/configuration changes; avoid expensive recompiles
+  # on every launch while still rejecting a stale dist from an older ZIP.
+  $tracked=@("src","public","server","index.html","package.json","package-lock.json","vite.config.ts","tsconfig.json","bundle.mjs")
+  $items=foreach($entry in $tracked){
+    $p=Join-Path $root $entry
+    if(Test-Path $p -PathType Leaf){Get-Item $p}
+    elseif(Test-Path $p -PathType Container){Get-ChildItem $p -File -Recurse}
+  }
+  $latestSource=($items | Measure-Object LastWriteTimeUtc -Maximum).Maximum
+  $builtFile=Join-Path $root "dist/index.html"
+  $needsBuild=$Recompilar -or -not (Test-Path $builtFile)
+  if(-not $needsBuild){
+    $needsBuild=((Get-Item $builtFile).LastWriteTimeUtc -lt $latestSource)
+  }
+  if($needsBuild){
     Write-Host "Compilando a versao atual (sem reutilizar dist antigo)..." -ForegroundColor Cyan
     & npm.cmd run build
     if($LASTEXITCODE -ne 0){throw "npm run build falhou"}
