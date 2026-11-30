@@ -1,0 +1,48 @@
+/* Poker Royale — private rake + complete hand audit. */
+.royale-rake-audit {width:min(100%,1040px);max-width:1040px!important;margin:0 auto;}
+.royale-rake-audit h1{font-size:clamp(23px,3vw,34px);}
+.royale-rake-audit h2{margin:24px 0 12px;color:#f5ddaa;}
+.royale-rake-overview{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0;}
+.royale-rake-overview>div{min-width:0;}
+.royale-rake-settings{display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:14px;}
+.royale-rake-settings>.field{min-width:180px;flex:0 1 260px;}
+.royale-rake-settings>p{flex:1 1 300px;margin:0;font-size:13px;}
+.royale-rake-settings>button{min-height:44px;}
+.royale-rake-search{display:flex;align-items:end;gap:12px;flex-wrap:wrap;}
+.royale-rake-search>label:first-child{display:grid;gap:6px;flex:1 1 250px;font-size:13px;}
+.royale-rake-search input:not([type=checkbox]){width:100%;max-width:100%;box-sizing:border-box;min-height:42px;padding:9px 12px;}
+.royale-rake-search>button{min-height:42px;}
+.royale-rake-checkbox{display:flex;align-items:center;gap:8px;min-height:42px;white-space:nowrap;font-size:13px;cursor:pointer;}
+.royale-rake-checkbox input{width:17px;height:17px;}
+.royale-rake-count{font-size:13px;opacity:.8;}
+.royale-rake-hands{display:grid;gap:10px;}
+.royale-rake-hand{border:1px solid #d9a86755;border-radius:13px;background:linear-gradient(155deg,#291d33ef,#16151ff5);overflow:hidden;}
+.royale-rake-hand-heading{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:transparent!important;color:inherit;border:0!important;padding:13px 14px;gap:12px;min-height:56px;cursor:pointer;}
+.royale-rake-hand-heading:hover{background:#ffffff0a!important;}
+.royale-rake-hand-heading>span:first-child{display:grid;gap:4px;min-width:0;}
+.royale-rake-hand-heading strong{font-size:14px;}
+.royale-rake-hand-heading small{display:block;font-size:11px;opacity:.8;line-height:1.4;}
+.royale-rake-hand-fee{text-align:right;flex-shrink:0;color:#f4d286;}
+.royale-rake-hand-fee strong{font-size:17px;}
+.royale-rake-hand-summary{display:flex;flex-wrap:wrap;gap:5px 18px;border-top:1px solid #ffffff14;padding:8px 14px 11px;font-size:12px;opacity:.95;}
+.royale-rake-hand-summary b{font-size:13px;margin-left:3px;}
+.royale-rake-hand-detail{padding:12px 14px 15px;border-top:1px solid #e8b65f38;display:grid;gap:9px;}
+.royale-rake-hand-detail>small{overflow-wrap:anywhere;opacity:.8;}
+.royale-rake-player{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 12px;font-size:13px;border-bottom:1px solid #ffffff16;padding-bottom:7px;}
+.royale-rake-player span:last-child{color:#f4d286;}
+.royale-rake-pages{display:flex;justify-content:center;align-items:center;gap:15px;padding:16px 0;}
+.royale-rake-pages button{min-height:40px;padding:8px 16px;}
+.royale-rake-pages button:disabled{opacity:.45;}
+.royale-rake-changes{border-top:1px solid #ffffff22;margin-top:14px;padding-top:10px;}
+.royale-rake-changes summary{padding:10px 4px;cursor:pointer;font-weight:700;}
+@media(max-width:720px){
+ .royale-rake-audit{padding:12px!important;}
+ .royale-rake-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ .royale-rake-settings{display:grid;}
+ .royale-rake-settings>.field{min-width:0;width:100%;}
+ .royale-rake-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;}
+ .royale-rake-search>label:first-child{grid-column:1/-1;}
+ .royale-rake-hand-heading{padding:11px 9px;}
+ .royale-rake-hand-summary{gap:4px 10px;padding:8px 9px;}
+ .royale-rake-hand-fee strong{font-size:14px;}
+}
