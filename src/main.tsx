@@ -298,6 +298,7 @@ function App() {
                 <Route path="/perfil" element={<Profile />} />
                 <Route path="/admin" element={<AdminGate><Admin /></AdminGate>} />
                 <Route path="/admin/rake" element={<AdminGate><RakeControl /></AdminGate>} />
+                <Route path="/admin/carteira" element={<AdminGate><RoyalWalletAdmin /></AdminGate>} />
                 <Route path="*" element={<Lobby />} />
               </Routes>
             </motion.div>
