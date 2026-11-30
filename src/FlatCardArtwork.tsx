@@ -2,9 +2,12 @@ import React from "react";
 
 type Suit = "s" | "h" | "d" | "c";
 
-/** One canonical front face for the table, hero hand, runs and showdown.
- * Matches the approved flat reference: upper-left rank and exactly one large, geometrically centered suit,
- * with no secondary corner suit. Never draws a logo, crest or watermark.
+/**
+ * Poker Royale: a single scalable SVG face for EVERY card in the game.
+ * The rank is anchored in the upper-left corner and ONE large suit is centered
+ * in the remaining area. SVG paths remain sharp in board/hand/showdown/replay.
+ *
+ * No separate mini-suit, second rank, pseudo-element or watermark.
  */
 function SuitShape({ suit }: { suit: Suit }) {
   switch (suit) {
@@ -24,16 +27,29 @@ export function FlatCardArtwork({ rank, suit, showdown = false }: {
   suit: string;
   showdown?: boolean;
 }) {
-  const resolved: Suit = ["s", "h", "d", "c"].includes(suit) ? suit as Suit : "s";
+  const resolved: Suit = suit === "h" || suit === "d" || suit === "c" ? suit : "s";
+  const displayRank = String(rank).toUpperCase();
   return (
-    <svg className={showdown ? "royal-reveal-card__art" : "royale-card-face-art"}
-      viewBox="0 0 70 96" preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true" focusable="false" data-flat-card="reference-v3" data-unified-card-face="true">
-      <text className={showdown ? "royal-reveal-card__rank" : "royale-card-vector-rank"}
-        x="8" y="28">{rank}</text>
-      <g className={showdown ? "royal-reveal-card__suit" : "royale-card-vector-suit"}
-        transform="translate(15 36) scale(1.7)">
-        <SuitShape suit={resolved}/>
+    <svg
+      className={showdown ? "royal-reveal-card__art" : "royale-card-face-art"}
+      viewBox="0 0 70 96"
+      preserveAspectRatio="xMidYMid meet"
+      role="img"
+      aria-label={`${displayRank} ${resolved}`}
+      focusable="false"
+      data-flat-card="reference-v3"
+      data-unified-card-face="true"
+      data-card-art-revision="v4-large-suit"
+    >
+      <text
+        className={showdown ? "royal-reveal-card__rank" : "royale-card-vector-rank"}
+        x="7" y="28" textAnchor="start"
+      >{displayRank}</text>
+      <g
+        className={showdown ? "royal-reveal-card__suit" : "royale-card-vector-suit"}
+        transform="translate(11 35) scale(2)"
+      >
+        <SuitShape suit={resolved} />
       </g>
     </svg>
   );
