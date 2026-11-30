@@ -54,7 +54,7 @@ test("admin dashboard remains protected; community cards use the approved artwor
  assert.match(page,/Auditoria completa, mão por mão/);
  assert.match(page,/Somente mãos com rake/);
  assert.match(css,/royale-boards-3/);
- assert.match(css,/royale-card-vector-rank/);
+ assert.match(css,/same face, thin gold outline/);
  assert.match(main,/import "\.\/royale-approved-community-deck.css"/);
 });
 
