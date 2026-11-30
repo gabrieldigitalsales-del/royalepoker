@@ -63,7 +63,7 @@ test("one clear vector suit per card with no duplicated corner suit",()=>{
  assert.match(art,/data-flat-card="reference-v3"/);
  assert.equal((art.match(/<SuitShape suit=\{resolved\}\s*\/>/g)||[]).length,1);
  assert.doesNotMatch(art,/className="flat-card-corner-suit"/);
- assert.match(art,/transform="translate\(15 36\) scale\(1\.7\)"/);
+ assert.match(art,/transform="translate\(11 35\) scale\(2\)"/);
 });
 
 test("community boards and hero hand use identical card face and artwork, with geometry-only runout differences",()=>{

@@ -19,7 +19,7 @@ test("Windows local launcher only serves Poker Royale on localhost and keeps its
 });
 
 test("One-click entry and isolated dedicated Cloudflare instructions",()=>{
-  const bat=read("scripts/INICIAR-POKER-ROYALE.cmd");
+  const bat=read("INICIAR-POKER-ROYALE.bat");
   const guide=read("docs/HOSPEDAGEM-CLOUDFLARE-PC.md");
   assert.match(bat,/poker-royale-windows\.ps1/);
   assert.match(guide,/poker-royale-pc/);
