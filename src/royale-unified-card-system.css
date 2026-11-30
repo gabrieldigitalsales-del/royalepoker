@@ -1,0 +1,140 @@
+/* Poker Royale — ONE card face contract for all views.
+ * This file is loaded last. Previous theme/board CSS may size and position cards,
+ * but cannot restyle their fronts, ranks, suits, or winning glow.
+ * Player hand, board, run 2/3, opponent reveals, showdown, replay and history
+ * all use FlatCardArtwork reference-v3.
+ */
+html body :is(.card[data-royale-face="unified-v3"],.royal-reveal-card[data-royale-face="unified-v3"],.royale-run-score-card[data-royale-face="unified-v3"]) {
+  --royale-unified-ink:#242059;
+  --flat-card-ink:var(--royale-unified-ink)!important;
+  --royale-ink:var(--royale-unified-ink)!important;
+  --reveal-ink:var(--royale-unified-ink)!important;
+  position:relative!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  padding:0!important;
+  overflow:hidden!important;
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #d7d6d9!important;
+  border-radius:7px!important;
+  box-shadow:0 2px 5px #0c081d45!important;
+  text-shadow:none!important;
+  backdrop-filter:none!important;
+  filter:none!important;
+  isolation:isolate!important;
+  opacity:1!important;
+}
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"][data-suit="s"] {--royale-unified-ink:#262063!important;}
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"][data-suit="c"] {--royale-unified-ink:#143fc0!important;}
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"][data-suit="h"] {--royale-unified-ink:#f52768!important;}
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"][data-suit="d"] {--royale-unified-ink:#c7252d!important;}
+/* Older boards had selectors stronger than generic card styles.
+   All contexts are now included explicitly in the unified contract. */
+html body .studio .portrait-table :is(.royale-board-row,.extra-board-cards,.pocket,.royale-opponent-showdown-cards,.royale-triple-hero-cards,.royale-run-score-five) :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"],
+html body .studio .portrait-table .royale-board-row .card[data-royale-face="unified-v3"],
+html body .studio .portrait-table .royal-reveal-card[data-royale-face="unified-v3"],
+html body .studio .portrait-table .royale-run-score-card[data-royale-face="unified-v3"],
+html body .royale-history-mini-cards .card[data-royale-face="unified-v3"],
+html body .royale-replay-mini-card .card[data-royale-face="unified-v3"] {
+  background:#fff!important;
+  background-image:none!important;
+  border:1px solid #d7d6d9!important;
+  border-radius:7px!important;
+  box-shadow:0 2px 5px #0c081d45!important;
+  color:var(--royale-unified-ink)!important;
+  text-shadow:none!important;
+  filter:none!important;
+  opacity:1!important;
+  overflow:hidden!important;
+}
+/* Historical JSX placeholders cannot draw a second suit or rank. */
+html body .card[data-royale-face="unified-v3"] > strong,
+html body .card[data-royale-face="unified-v3"] > .card-emblem,
+html body .card[data-royale-face="unified-v3"]::before,
+html body .card[data-royale-face="unified-v3"]::after {
+  display:none!important;
+  content:none!important;
+}
+/* The same SVG viewBox, typography and geometry at EVERY size and location. */
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"],
+html body .studio .portrait-table :is(.royale-board-row,.extra-board-cards,.royale-opponent-showdown-cards,.royale-run-score-five) :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] {
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  max-width:100%!important;max-height:100%!important;
+  margin:0!important;padding:0!important;
+  overflow:visible!important;
+  opacity:1!important;
+  transform:none!important;scale:1!important;rotate:0deg!important;
+  filter:none!important;
+  shape-rendering:geometricPrecision!important;
+  text-rendering:geometricPrecision!important;
+  pointer-events:none!important;
+  z-index:5!important;
+}
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank),
+html body .studio .portrait-table :is(.royale-board-row,.extra-board-cards,.royale-run-score-five) :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank) {
+  fill:var(--royale-unified-ink)!important;
+  font:900 30px/1 Arial,Helvetica,sans-serif!important;
+  letter-spacing:-1.5px!important;
+  paint-order:normal!important;
+  stroke:none!important;
+  opacity:1!important;
+  filter:none!important;
+  text-shadow:none!important;
+  transform:none!important;
+}
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"][data-rank="10"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank) {
+  font-size:25px!important;
+  letter-spacing:-2px!important;
+}
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-suit,.royal-reveal-card__suit),
+html body :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-suit,.royal-reveal-card__suit) :is(path,circle),
+html body .studio .portrait-table :is(.royale-board-row,.extra-board-cards,.royale-run-score-five) :is(.card,.royal-reveal-card,.royale-run-score-card)[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-suit,.royal-reveal-card__suit) :is(path,circle) {
+  fill:var(--royale-unified-ink)!important;
+  stroke:none!important;
+  opacity:1!important;
+  filter:none!important;
+  text-shadow:none!important;
+}
+/* The winning border is consistent across every card category.
+   No old halo/glow on the face or wrapping board card. */
+html body .studio .portrait-table .royale-board-row :is(.winning-card,.royale-winning-community) {
+  filter:none!important;
+  text-shadow:none!important;
+}
+html body :is(.winning-card,.royale-history-winning-card,.royale-showdown-best-card,.royale-opponent-showdown-win) .card[data-royale-face="unified-v3"],
+html body .studio .portrait-table .royale-board-row .winning-card > .card[data-royale-face="unified-v3"],
+html body .studio .portrait-table .royal-reveal-card--winning[data-royale-face="unified-v3"] {
+  border:2px solid #d6ad59!important;
+  box-shadow:0 0 0 1px #d6ad59!important;
+  background:#fff!important;
+  filter:none!important;
+}
+html body :is(button.card.selected,button.card[aria-pressed="true"])[data-royale-face="unified-v3"],
+html body .studio .portrait-table .royale-triple-hero-card[aria-pressed="true"] .royal-reveal-card[data-royale-face="unified-v3"] {
+  border:2px solid #8e52b6!important;
+  outline:1px solid #8e52b6!important;
+  outline-offset:0!important;
+  box-shadow:none!important;
+}
+/* Replay's original custom mini-card now hosts a real shared Card. */
+html body .royale-replay-mini-card:has(> .card[data-royale-face="unified-v3"]){
+  display:inline-flex!important;
+  align-items:stretch!important;
+  justify-content:center!important;
+  padding:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  overflow:visible!important;
+}
+html body .royale-replay-mini-card > .card[data-royale-face="unified-v3"] {
+  width:100%!important;height:100%!important;
+  min-width:0!important;min-height:0!important;
+  flex:1 1 auto!important;
+}
