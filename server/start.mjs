@@ -4,7 +4,7 @@ import {tableBalances} from "./table-balances.mjs";
 import { royalWalletView, requestRoyalWithdrawal, createDepositIntent, decideRoyalWithdrawal, royalWalletAdminView } from "./royal-wallet.mjs";
 import { prototypeLedger } from "./rake-prototype.mjs";
 import { training } from "./training.mjs";
-import { rakeReport } from "./cash-updates.mjs";
+import { rakeReport, rakeAuditReport } from "./cash-updates.mjs";
 import {
   avatars,
   progress,
@@ -1145,6 +1145,10 @@ async function command(d, u, b) {
         collected: d.cashier?.rakeCollected ?? 0,
         chargedHands: d.cashier?.rakeHands ?? 0,
         hands: rakeReport(d.hands),
+        audit: rakeAuditReport(d.hands, {
+          page: b.page, pageSize: b.pageSize, search: b.search,
+          onlyCharged: b.onlyCharged === true,
+        }),
         changes: Object.values(d.events).filter(e => e.action === "globalRake").slice(-30).reverse(),
       };
     }
