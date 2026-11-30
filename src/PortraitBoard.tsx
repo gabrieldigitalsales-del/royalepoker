@@ -786,8 +786,8 @@ export function Board({
         <div
           className="royale-triple-hero-cards"
           style={{
-            left: `calc(${heroSeatPoint[0]}% + clamp(56px, 5.8vw, 108px))`,
-            top: `${Math.max(14, heroSeatPoint[1] - 4)}%`,
+            right: "clamp(12px, 3.5%, 48px)",
+            top: "84%",
             "--hero-card-count": heroCards.length,
           } as React.CSSProperties}
           aria-label="Suas cartas ao lado do avatar durante múltiplas corridas"
