@@ -65,3 +65,15 @@ test("one clear vector suit per card with no duplicated corner suit",()=>{
  assert.doesNotMatch(art,/className="flat-card-corner-suit"/);
  assert.match(art,/transform="translate\(24 39\) scale\(1\.87\)"/);
 });
+
+test("community boards and hero hand use identical card face and artwork, with geometry-only runout differences",()=>{
+ const board=readFileSync(new URL("../src/PortraitBoard.tsx",import.meta.url),"utf8");
+ const art=readFileSync(new URL("../src/FlatCardArtwork.tsx",import.meta.url),"utf8");
+ const style=readFileSync(new URL("../src/royale-approved-community-deck.css",import.meta.url),"utf8");
+ assert.match(board,/<Card c=\{card\} \/>/);
+ assert.match(art,/data-flat-card="reference-v2"/);
+ assert.equal((art.match(/<SuitShape suit=\{resolved\}\s*\/>/g)||[]).length,1);
+ assert.doesNotMatch(style,/\.royale-board-row[^}]*\.royale-card-vector-rank\s*\{/);
+ assert.doesNotMatch(style,/\.royale-board-row[^}]*\.royale-card-vector-suit\s*\{/);
+ assert.match(style,/same face, thin gold outline/i);
+});
