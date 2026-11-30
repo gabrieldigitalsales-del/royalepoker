@@ -432,3 +432,6 @@ import "./royale-score-desktop-refinement.css";
 import "./royale-approved-community-deck.css";
 
 import "./royale-admin-rake-audit.css";
+
+/* The single card face authority must be LAST after historic board CSS. */
+import "./royale-unified-card-system.css";
