@@ -173,45 +173,7 @@ html body .studio .portrait-table .card[data-royale-face="unified-v3"][data-rank
 }
 
 
-/* Run 3 layout: keep the player's revealed hand in a dedicated right-side
-   lane instead of placing it on top of the third community board. */
-html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-cards {
-  left:auto!important;
-  right:clamp(12px,3.5%,48px)!important;
-  top:84%!important;
-  bottom:auto!important;
-  transform:translateY(-50%)!important;
-  width:max-content!important;
-  max-width:38%!important;
-  z-index:45!important;
-  filter:none!important;
-}
-html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-card {
-  margin-left:-5px!important;
-  transform:none!important;
-  filter:none!important;
-}
-html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-card:first-child {
-  margin-left:0!important;
-}
-html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-card .royal-reveal-card {
-  width:clamp(28px,4.6vw,52px)!important;
-  height:clamp(41px,6.7vw,75px)!important;
-  filter:none!important;
-}
-@media(max-width:700px){
-  html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-cards {
-    right:6px!important;
-    top:85%!important;
-    max-width:43%!important;
-  }
-  html body .studio.royale-triple-run-active .portrait-table .royale-triple-hero-card .royal-reveal-card {
-    width:clamp(22px,6vw,30px)!important;
-    height:clamp(32px,8.5vw,44px)!important;
-  }
-}
-
-
+/* The ONE Run-3 positioning rule follows. Earlier conflicting layouts removed. */
 /* Run-3 overlap fix v5: the three community rows have a protected central lane.
    Keep the owner's reveal fan to the far right, compact enough to remain
    readable without covering board 3, the logo or the player nameplate. */

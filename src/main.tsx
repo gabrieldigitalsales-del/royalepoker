@@ -291,6 +291,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<Lobby />} />
                 <Route path="/mesa/:id" element={<Table />} />
+                <Route path="/carteira" element={<RoyalWallet />} />
                 <Route path="/torneios" element={<Tours />} />
                 <Route path="/historico" element={<History />} />
                 <Route path="/jogadores" element={<People />} />

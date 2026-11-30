@@ -62,7 +62,7 @@ async function openRoom(token, viewport, label, roomId, expectedCards=2) {
           &&rankBox.top>=cardBox.top-2&&rankBox.bottom<=cardBox.bottom+2,
         suitInside:!!suitBox&&suitBox.width>0&&suitBox.left>=cardBox.left-2&&suitBox.right<=cardBox.right+2
           &&suitBox.top>=cardBox.top-2&&suitBox.bottom<=cardBox.bottom+2,
-        hiddenFallback:getComputedStyle(card.querySelector("strong")).display==="none",
+        hiddenFallback:!card.querySelector(":scope > strong, :scope > .card-emblem"),
       };
     }));
   for(const card of cardInfo) {
@@ -73,7 +73,7 @@ async function openRoom(token, viewport, label, roomId, expectedCards=2) {
     assert.equal(card.display,"block",label+" SVG face displayed");
     assert.ok(card.rankInside,label+" rank not clipped: "+JSON.stringify(card));
     assert.ok(card.suitInside,label+" suit not clipped: "+JSON.stringify(card));
-    assert.ok(card.hiddenFallback,label+" old oversized HTML rank hidden");
+    assert.ok(card.hiddenFallback,label+" legacy duplicate rank/suit nodes removed");
   }
   if (viewport.width <= 800) {
     const mobile=await page.evaluate(()=>{

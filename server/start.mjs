@@ -1286,8 +1286,12 @@ async function command(d, u, b) {
       check(u.admin && d.users[b.id] && b.id !== u.id, "Sem permissão.");
       const target = d.users[b.id];
       if (b.kind === "suspend") target.banned = !target.banned;
-      else if (b.kind === "credit")
-        target.wallet += z.number().int().min(1).max(10000).parse(b.amount);
+      else if (b.kind === "credit") {
+        const credit = z.number().int().min(1).max(10000).parse(b.amount);
+        check(Number.isSafeInteger(target.wallet) && target.wallet >= 0 &&
+          Number.isSafeInteger(target.wallet + credit), "Saldo inválido ou muito alto.");
+        target.wallet += credit;
+      }
       else if (b.kind === "clear")
         for (const room of Object.values(d.rooms))
           room.chat = room.chat.filter((m) => m.by !== b.id);

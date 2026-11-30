@@ -47,13 +47,13 @@ test("Lobby, queued seat selection and live table enforce nine slots",()=>{
  assert.match(lobby,/max="9"/);
  assert.match(face,/9: \[\[50, 80\]/);
 });
-test("Royal deck keeps one suit and enhanced readable typography",()=>{
- const cards=read("../src/ui.tsx");
- const css=read("../src/royale-premium-cards.css");
- const face=cards.slice(cards.indexOf('{c ? ('),cards.indexOf(') : (',cards.indexOf('{c ? (')));
- assert.equal((face.match(/card-emblem/g)||[]).length,1);
- assert.doesNotMatch(face,/<i>\{suits\[c\[1\]\]\}<\/i>/);
- assert.match(css,/Royale deck v2/);
- assert.match(css,/data-rank="10"/);
- assert.match(css,/royale-multiple-boards/);
+test("One suit per card and readable vector rank even with nine seats", () => {
+  const ui=read("../src/ui.tsx");
+  const svg=read("../src/FlatCardArtwork.tsx");
+  const face=ui.slice(ui.indexOf("{c ? ("),ui.indexOf(") : (",ui.indexOf("{c ? (")));
+  assert.equal((face.match(/<FlatCardArtwork/g)||[]).length,1);
+  assert.equal((face.match(/card-emblem|<strong/g)||[]).length,0);
+  assert.match(svg,/royale-card-vector-rank/);
+  assert.match(svg,/royale-card-vector-suit/);
+  assert.match(svg,/scale\(2\)/);
 });
