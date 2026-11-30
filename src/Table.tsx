@@ -2458,7 +2458,7 @@ function ReplayMiniature({ h, f, gameName, preview }: any) {
     const c = String(value || "");
     return <span key={key} className={"royale-replay-mini-card" + (visible ? "" : " royale-replay-mini-back") + (visible && "hd".includes(c[1]) ? " red" : "")}
       aria-label={visible ? `${c[0] === "T" ? "10" : c[0]} ${suits[c[1]]}` : "Carta oculta"}>
-      {visible ? <><b>{c[0] === "T" ? "10" : c[0]}</b><i>{suits[c[1]]}</i></> : "♠"}
+      {visible ? <Card c={c} /> : "♠"}
     </span>;
   };
   const boards: any[] = !preview && Array.isArray(f?.boards) && f.boards.length > 1
