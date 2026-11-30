@@ -138,3 +138,36 @@ html body .royale-replay-mini-card > .card[data-royale-face="unified-v3"] {
   min-width:0!important;min-height:0!important;
   flex:1 1 auto!important;
 }
+
+/* Final context reconciliation validated against real Chromium computed styles.
+   The hero cards were still inheriting an obsolete 145deg gradient and 31px
+   typography. Equal paint is now enforced even inside the bottom action dock. */
+html body .studio .player-hand .card[data-royale-face="unified-v3"],
+html body .studio .console .player-hand .card[data-royale-face="unified-v3"],
+html body .studio .portrait-table .card[data-royale-face="unified-v3"] {
+  background:#fff!important;
+  background-color:#fff!important;
+  background-image:none!important;
+  border:1px solid #d7d6d9!important;
+  border-radius:7px!important;
+  box-shadow:0 2px 5px #0c081d45!important;
+  filter:none!important;
+  opacity:1!important;
+}
+html body .studio .player-hand .card[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank),
+html body .studio .portrait-table .card[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank),
+html body .studio .portrait-table .royal-reveal-card[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank),
+html body .studio .portrait-table .royale-run-score-card[data-royale-face="unified-v3"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank) {
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:30px!important;
+  font-weight:900!important;
+  letter-spacing:-1.5px!important;
+  fill:var(--royale-unified-ink)!important;
+  stroke:none!important;
+  opacity:1!important;
+}
+html body .studio .player-hand .card[data-royale-face="unified-v3"][data-rank="10"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank),
+html body .studio .portrait-table .card[data-royale-face="unified-v3"][data-rank="10"] > svg[data-flat-card="reference-v3"] :is(.royale-card-vector-rank,.royal-reveal-card__rank) {
+  font-size:25px!important;
+  letter-spacing:-2px!important;
+}
