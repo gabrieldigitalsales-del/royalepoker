@@ -599,7 +599,7 @@ export function Board({
                   <small>{winner.label ?? (combo.length ? "Melhor combinação" : "Mão não revelada")}</small>
                   {combo.length === 5 && <div className="royale-run-score-five" aria-label={`Cinco cartas da combinação de ${winner.name}`}>
                     {combo.map((card: string, i: number) => (
-                      <span key={`${card}-${i}`} className="royale-run-score-card" data-royale-face="unified-v3" data-suit={card[1]} aria-label={`${card[0] === 'T' ? '10' : card[0]} de ${{s:'espadas',h:'copas',d:'ouros',c:'paus'}[card[1]]}`}>
+                      <span key={`${card}-${i}`} className="royale-run-score-card" data-royale-face="unified-v3" data-rank={card[0] === "T" ? "10" : card[0]} data-suit={card[1]} aria-label={`${card[0] === 'T' ? '10' : card[0]} de ${{s:'espadas',h:'copas',d:'ouros',c:'paus'}[card[1]]}`}>
                         <FlatCardArtwork rank={card[0] === 'T' ? '10' : card[0]} suit={card[1]} showdown />
                       </span>
                     ))}
