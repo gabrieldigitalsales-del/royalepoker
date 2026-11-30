@@ -47,17 +47,32 @@ try {
     if($check.ok){$busy=$true}
   } catch {}
   if($busy){throw "Porta 4190 ja ocupada: encerre a instancia ANTERIOR do Poker Royale"}
-  $serverProcess=Start-Process -FilePath (Get-Command node).Source -ArgumentList @("server/start.mjs") -WorkingDirectory $root -PassThru -NoNewWindow
+  $logDir=Join-Path $root "data/logs"
+  New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+  $stdout=Join-Path $logDir "poker-royale-servidor.log"
+  $stderr=Join-Path $logDir "poker-royale-erros.log"
+  # Capture startup failures instead of hiding the root cause in another window.
+  $serverProcess=Start-Process -FilePath (Get-Command node).Source -ArgumentList @("server/start.mjs") -WorkingDirectory $root -PassThru -RedirectStandardOutput $stdout -RedirectStandardError $stderr
   $healthy=$false
   for($i=0;$i -lt 35;$i++){
     Start-Sleep -Milliseconds 700
-    if($serverProcess.HasExited){throw "O servidor encerrou. Confira o erro acima."}
+    if($serverProcess.HasExited){
+      Write-Host "ERRO REAL DO SERVIDOR:" -ForegroundColor Red
+      if(Test-Path $stderr){Get-Content $stderr -Tail 45 | Write-Host}
+      if(Test-Path $stdout){Get-Content $stdout -Tail 25 | Write-Host}
+      throw "Servidor encerrou ao iniciar. Logs em data/logs/"
+    }
     try {
       $res=Invoke-RestMethod -Uri "http://127.0.0.1:4190/health" -TimeoutSec 2
       if($res.ok -and $res.active){$healthy=$true;break}
     } catch {}
   }
-  if(-not $healthy){throw "Servidor nao ficou ativo na porta 4190"}
+  if(-not $healthy){
+    Write-Host "LOG DE ERROS DO SERVIDOR:" -ForegroundColor Red
+    if(Test-Path $stderr){Get-Content $stderr -Tail 45 | Write-Host}
+    if(Test-Path $stdout){Get-Content $stdout -Tail 25 | Write-Host}
+    throw "Servidor nao ficou ativo na porta 4190. Logs em data/logs/"
+  }
   Write-Host "Servidor online: http://127.0.0.1:4190" -ForegroundColor Green
   if($Modo -eq "local"){
     Write-Host "Acesse o endereco acima. Pressione ENTER para encerrar."
