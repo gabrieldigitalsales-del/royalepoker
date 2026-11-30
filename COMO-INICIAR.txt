@@ -1,0 +1,13 @@
+POKER ROYALE — INICIO RAPIDO
+
+1. Instale Node.js 24+ e Python 3.11+ (uma vez).
+2. Execute INICIAR-POKER-ROYALE.bat na raiz.
+3. O script instala dependencias (se faltarem), compila o jogo,
+   inicia o servidor da porta 4190 e abre o navegador automaticamente.
+4. Mantenha a janela aberta durante o uso.
+5. Para um link externo Cloudflare (cloudflared instalado), execute:
+   INICIAR-POKER-ROYALE.bat -Modo publico
+
+Log de erros: data/logs/
+Os arquivos .env privados e a pasta data/ nao devem ser compartilhados.
+Os testes e os arquivos de deployment permanecem no pacote.

@@ -19,16 +19,16 @@ jobs:
           python-version: '3.11'
       - run: npm ci
       - run: npm run build
-      - name: Create clean deployable ZIP including compiled game and Windows launchers
+      - name: Create clean deployable ZIP including compiled game and one Windows launcher
         run: |
           mkdir -p release/Poker-Royale
           rsync -a --exclude='.git/' --exclude='node_modules/' --exclude='release/' --exclude='artifacts/' --exclude='data/' --exclude='.env' --exclude='*.zip' ./ release/Poker-Royale/
           cd release
-          zip -q -r ../Poker-Royale-Cartas-Rake3-Admin.zip Poker-Royale/
-          unzip -t ../Poker-Royale-Cartas-Rake3-Admin.zip | tail -2
+          zip -q -r ../Poker-Royale-Limpo-Cartas-Corrigidas.zip Poker-Royale/
+          unzip -t ../Poker-Royale-Limpo-Cartas-Corrigidas.zip | tail -2
       - uses: actions/upload-artifact@v4
         with:
-          name: poker-royale-zip-aprovado
-          path: Poker-Royale-Cartas-Rake3-Admin.zip
+          name: poker-royale-zip-limpo
+          path: Poker-Royale-Limpo-Cartas-Corrigidas.zip
           retention-days: 30
           if-no-files-found: error

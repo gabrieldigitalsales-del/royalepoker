@@ -1,6 +1,6 @@
 #requires -Version 5.1
 # Poker Royale: isolated Windows launcher, Node + Python + Cloudflare Quick Tunnel
-param([ValidateSet("publico","local")][string]$Modo="publico",[switch]$Recompilar)
+param([ValidateSet("publico","local")][string]$Modo="local",[switch]$Recompilar)
 $ErrorActionPreference="Stop"
 $root=(Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 Push-Location $root
@@ -75,7 +75,8 @@ try {
   }
   Write-Host "Servidor online: http://127.0.0.1:4190" -ForegroundColor Green
   if($Modo -eq "local"){
-    Write-Host "Acesse o endereco acima. Pressione ENTER para encerrar."
+    Start-Process "http://127.0.0.1:4190" -ErrorAction SilentlyContinue
+    Write-Host "O jogo foi aberto no navegador. Mantenha esta janela aberta. Pressione ENTER para encerrar."
     [void][Console]::ReadLine()
   } else {
     $cloudflared=Get-Command cloudflared -ErrorAction SilentlyContinue

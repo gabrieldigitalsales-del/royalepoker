@@ -22,7 +22,6 @@ document.documentElement.dataset.cardStyle =
   localStorage.getItem("mesa-card-style") ?? "royale";
 
 export function Card({ c, selected = false, onClick }: any) {
-  const suits = { s: "♠", h: "♥", d: "♦", c: "♣" };
   const value = c?.[0] === "T" ? "10" : c?.[0];
   const Component = onClick ? "button" : "span";
   return (
@@ -48,13 +47,7 @@ export function Card({ c, selected = false, onClick }: any) {
       }
     >
       {c ? (
-        <>
-          <strong>{value}</strong>
-          <span className="card-emblem" aria-hidden="true">
-            {suits[c[1]]}
-          </span>
-          <FlatCardArtwork rank={value} suit={c[1]} />
-        </>
+        <FlatCardArtwork rank={value} suit={c[1]} />
       ) : (
         <span className="royale-card-back-symbol" aria-hidden="true"><Spade size={12} /></span>
       )}
