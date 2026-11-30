@@ -1,25 +1,29 @@
-/* Poker Royale - adaptive performance profile (visual identity preserved).
-   Maintain one-shot deal, chip, winner and bomb animations.
-   Reduce only expensive perpetual effects on lower-power/mobile displays. */
+/* Poker Royale — lightweight mobile compositing without changing the table art.
+   One-shot dealing, chip movement and winner transitions are preserved.
+   Only continuous glowing/blurred loops are reduced on compact devices. */
 @media (max-width: 820px), (hover: none) and (pointer: coarse) {
-  html body .royale-ceremony-breath,
-  html body .portrait-seat::before {
-    animation-iteration-count: 1!important;
-  }
   html body .studio .table-rail {
-    animation: none!important;
+    animation:none!important;
   }
-  html body .studio .portrait-table .royale-opponent-showdown-cards,
-  html body .studio .portrait-table .royale-triple-hero-cards {
+  html body .studio .portrait-table .royale-ceremony-banner {
+    animation:royale-ceremony-enter .43s ease-out both!important;
     filter:none!important;
   }
+  html body .studio .portrait-table.royale-ceremony-showdown .winning-card .card,
+  html body .studio .portrait-table.royale-ceremony-showdown .royale-run-score-five .royale-run-score-card {
+    animation:none!important;
+    box-shadow:0 0 0 2px #d6ad59,0 3px 8px #0008!important;
+  }
+  html body .studio .portrait-table .royale-opponent-showdown-cards,
+  html body .studio .portrait-table .royale-triple-hero-cards,
   html body .studio .portrait-table .royale-table-watermark {
     filter:none!important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   html body .studio .table-rail,
-  html body .royale-ceremony-breath {
+  html body .studio .portrait-table .royale-ceremony-banner,
+  html body .studio .portrait-table.royale-ceremony-showdown .winning-card .card {
     animation:none!important;
   }
 }
