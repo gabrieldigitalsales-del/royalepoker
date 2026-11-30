@@ -428,3 +428,5 @@ import "./royale-mobile-stable-stage.css";
 import "./royale-mobile-fixed-lobby-nav.css";
 
 import "./royale-score-desktop-refinement.css";
+
+import "./royale-approved-community-deck.css";
