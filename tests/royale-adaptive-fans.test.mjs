@@ -93,10 +93,10 @@ test("All playing and showdown cards use one approved flat vector component", ()
  assert.match(ui,/<FlatCardArtwork rank=\{value\} suit=\{c\[1\]\}/);
  assert.match(reveal,/<FlatCardArtwork rank=\{rank\} suit=\{suit\} showdown/);
  assert.match(art,/viewBox="0 0 70 96"/);
- assert.match(art,/className="flat-card-corner-suit"/);
+ assert.doesNotMatch(art,/className="flat-card-corner-suit"/);
  assert.match(art,/className=\{showdown \? "royal-reveal-card__suit" : "royale-card-vector-suit"\}/);
  assert.doesNotMatch(art,/<(?:g|image|path)[^>]*className="[^"]*(?:crest|watermark|logo)/i);
- assert.equal((art.match(/<SuitShape suit=\{resolved\}/g)||[]).length,2);
+ assert.equal((art.match(/<SuitShape suit=\{resolved\}/g)||[]).length,1);
  assert.match(css,/background:#fff!important/);
  assert.match(css,/background-image:none!important/);
  assert.ok(main.lastIndexOf("royale-flat-reference-cards.css")>main.lastIndexOf("royale-showdown-v2.css"));
