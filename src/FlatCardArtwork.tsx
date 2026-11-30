@@ -3,8 +3,8 @@ import React from "react";
 type Suit = "s" | "h" | "d" | "c";
 
 /** One canonical front face for the table, hero hand, runs and showdown.
- * Matches the approved flat reference: upper-left rank + small suit,
- * oversized lower-right suit. Never draws a logo, crest or watermark.
+ * Matches the approved flat reference: upper-left rank and one large central suit,
+ * with no secondary corner suit. Never draws a logo, crest or watermark.
  */
 function SuitShape({ suit }: { suit: Suit }) {
   switch (suit) {
@@ -28,14 +28,11 @@ export function FlatCardArtwork({ rank, suit, showdown = false }: {
   return (
     <svg className={showdown ? "royal-reveal-card__art" : "royale-card-face-art"}
       viewBox="0 0 70 96" preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true" focusable="false" data-flat-card="reference-v1">
+      aria-hidden="true" focusable="false" data-flat-card="reference-v2">
       <text className={showdown ? "royal-reveal-card__rank" : "royale-card-vector-rank"}
-        x="7" y="28">{rank}</text>
-      <g className="flat-card-corner-suit" transform="translate(8 33) scale(.49)">
-        <SuitShape suit={resolved}/>
-      </g>
+        x="7" y="25">{rank}</text>
       <g className={showdown ? "royal-reveal-card__suit" : "royale-card-vector-suit"}
-        transform="translate(30 51) scale(1.47)">
+        transform="translate(24 39) scale(1.87)">
         <SuitShape suit={resolved}/>
       </g>
     </svg>
